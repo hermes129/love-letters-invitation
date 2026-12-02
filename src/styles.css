@@ -1,0 +1,307 @@
+:root {
+  --paper: #e4e1dc;
+  --paper-deep: #d9d5ce;
+  --ink: #3d3b38;
+  --soft: #6e6a64;
+  --red: #a3141e;
+  --red-deep: #7e0d16;
+  --type: 'Special Elite', 'Courier New', monospace;
+  --text: 'Courier Prime', 'Courier New', monospace;
+  --hand: 'Mrs Saint Delafield', 'Snell Roundhand', cursive;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #3a3a3a;
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--backdrop, none) center / cover no-repeat;
+  filter: grayscale(1) blur(6px) brightness(0.55);
+  transform: scale(1.05);
+}
+p, h1, h2, figure { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+
+.card {
+  position: relative;
+  width: min(100%, 430px);
+  margin: 0 auto;
+  padding: 0 0 70px;
+  overflow: hidden;
+  background: var(--paper);
+}
+@media (min-width: 540px) {
+  .card { margin-block: 56px; border-radius: 22px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); }
+}
+
+.js-armed .reveal { opacity: 0; transform: translateY(16px); }
+.js-armed .reveal.is-in { opacity: 1; transform: none; transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+section { text-align: center; padding-inline: 26px; }
+.calendar { padding-inline: 0; }
+.type {
+  font-family: var(--type);
+  font-weight: 400;
+  font-size: 25px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.type-text { margin-top: 8px; font-size: 15px; color: var(--ink); }
+.button {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 11px 26px;
+  background: var(--red);
+  color: #fff;
+  font-family: var(--type);
+  font-size: 15px;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+.button:hover { background: var(--red-deep); }
+
+/* ── Opening ────────────────────────────────────────────────────────────── */
+.opening { padding-top: 48px; text-align: center; font-family: var(--type); font-size: 19px; }
+.names {
+  margin-top: 8px;
+  font-family: var(--hand);
+  font-weight: 400;
+  font-size: 58px;
+  line-height: 1.1;
+  text-align: center;
+  color: var(--red);
+}
+.names span { font-size: 0.7em; }
+
+/* ── Polaroids and handwriting ──────────────────────────────────────────── */
+.album { position: relative; height: 540px; margin-top: 10px; }
+.album--single { height: 360px; margin-top: 18px; }
+.album--pair { height: 450px; margin-top: 46px; }
+.scrawl {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  font-family: var(--hand);
+  font-size: 30px;
+  line-height: 1.02;
+  color: var(--red);
+  white-space: nowrap;
+  transform: rotate(-14deg);
+  pointer-events: none;
+  opacity: 0.92;
+}
+.scrawl--one { top: 120px; }
+.scrawl--two { top: 110px; transform: rotate(12deg); }
+.scrawl--three { top: 150px; }
+
+.polaroid {
+  position: absolute;
+  width: 58%;
+  padding: 11px 11px 38px;
+  background: #fbfaf7;
+  box-shadow: 0 10px 24px rgba(40, 32, 25, 0.22), 0 2px 4px rgba(40, 32, 25, 0.18);
+}
+.polaroid img { width: 100%; aspect-ratio: 1; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+.polaroid figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  text-align: center;
+  font-family: var(--hand);
+  font-size: 23px;
+  line-height: 1;
+  color: var(--ink);
+}
+/* Each snapshot lands on the table at its own angle. */
+.polaroid--a { left: 9%; top: 8px; --tilt: -8deg; }
+.polaroid--b { right: 7%; top: 262px; --tilt: 7deg; }
+.polaroid--c { left: 50%; top: 10px; width: 70%; margin-left: -35%; --tilt: 4deg; }
+.polaroid--d { left: 7%; top: 0; --tilt: 6deg; }
+.polaroid--e { right: 8%; top: 190px; --tilt: -7deg; }
+.polaroid { transform: rotate(var(--tilt)); }
+.js-armed .polaroid.reveal { transform: translateY(40px) rotate(calc(var(--tilt) * 2.4)) scale(1.04); }
+.js-armed .polaroid.reveal.is-in {
+  transform: rotate(var(--tilt));
+  transition: opacity 0.5s ease, transform 1s cubic-bezier(0.2, 0.8, 0.25, 1.15);
+}
+.polaroid--note > p {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: #f1efe9;
+  font-family: var(--hand);
+  font-size: 44px;
+  line-height: 1.05;
+  color: var(--red);
+  transform: rotate(-6deg);
+}
+
+/* ── Calendar ───────────────────────────────────────────────────────────── */
+.calendar { margin: 30px 34px 0; }
+.calendar__head {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--type);
+  font-size: 19px;
+}
+.calendar__days { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--ink); }
+.calendar__days > div { position: relative; padding: 4px 0 6px; }
+.calendar__days > div + div { border-left: 1px solid var(--ink); }
+.calendar small { display: block; padding-bottom: 4px; border-bottom: 1px solid var(--ink); font-size: 12px; color: var(--soft); }
+.calendar strong { display: block; font-family: var(--type); font-weight: 400; font-size: 52px; line-height: 1.25; }
+.calendar__heart {
+  position: absolute;
+  left: 50%;
+  top: 22px;
+  width: 100px;
+  transform: translateX(-50%) rotate(-4deg);
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 340;
+  stroke-dashoffset: 340;
+}
+.calendar.is-in .calendar__heart { stroke-dashoffset: 0; transition: stroke-dashoffset 1.3s cubic-bezier(0.6, 0, 0.3, 1) 0.5s; }
+.no-anim .calendar__heart { stroke-dashoffset: 0; }
+
+/* ── The envelope ───────────────────────────────────────────────────────── */
+.invite { margin-top: 64px; }
+.envelope {
+  position: relative;
+  width: 82%;
+  margin: 170px auto 0;
+  aspect-ratio: 1.45;
+  transform: rotate(-9deg);
+}
+.js-armed .envelope.reveal { transform: translateY(16px) rotate(-9deg); }
+.js-armed .envelope.reveal.is-in { transform: rotate(-9deg); }
+.envelope__back {
+  position: absolute;
+  inset: 0;
+  background: var(--red-deep);
+  border-radius: 4px;
+}
+/* The flap stands open behind the letter. */
+.envelope__flap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 56%;
+  background: #8e1019;
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+  z-index: 0;
+}
+.letter {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 8%;
+  height: 92%;
+  padding: 18px 18px 0;
+  background: #f6f3ec;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  font-family: var(--type);
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--ink);
+  transform: translateY(0);
+  z-index: 1;
+}
+.js-armed .letter { transform: translateY(14%); }
+.envelope.is-in .letter { transform: translateY(-46%) rotate(4deg); transition: transform 1.2s cubic-bezier(0.25, 0.8, 0.25, 1) 0.6s; }
+.no-anim .letter { transform: translateY(-46%) rotate(4deg); }
+.envelope__front {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(to top right, var(--red) 49.6%, transparent 50%) left bottom / 50.4% 100% no-repeat,
+    linear-gradient(to top left, var(--red) 49.6%, transparent 50%) right bottom / 50.4% 100% no-repeat;
+  filter: drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.12));
+  border-radius: 4px;
+}
+.envelope__seal {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  width: 22%;
+  transform: translateX(-50%) rotate(12deg);
+  z-index: 3;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35));
+}
+.envelope { margin-bottom: 20px; }
+
+/* ── Location, countdown, dress code ────────────────────────────────────── */
+.location { margin-top: 70px; }
+.countdown { margin-top: 70px; }
+.countdown__row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2px;
+  margin-top: 16px;
+}
+.countdown__row div { display: grid; justify-items: center; min-width: 52px; }
+.countdown__row strong {
+  font-family: var(--type);
+  font-weight: 400;
+  font-size: 38px;
+  line-height: 1.1;
+  color: var(--red);
+  font-variant-numeric: tabular-nums;
+}
+.countdown__row .countdown__soft strong { color: var(--ink); }
+.countdown__row span { font-size: 11px; color: var(--red); }
+.countdown__row .countdown__soft span { color: var(--soft); }
+.countdown__row i { font-style: normal; font-family: var(--type); font-size: 34px; line-height: 1.2; color: var(--red); }
+
+.dress { margin-top: 30px; }
+.swatches {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+.swatches li { display: grid; justify-items: center; gap: 8px; }
+.swatches li:nth-child(1) { transform: rotate(-5deg); }
+.swatches li:nth-child(2) { transform: rotate(3deg); }
+.swatches li:nth-child(3) { transform: rotate(-2deg); }
+.swatches span {
+  display: block;
+  width: 78px;
+  height: 78px;
+  background: var(--c);
+  border: 7px solid #fbfaf7;
+  box-shadow: 0 6px 14px rgba(40, 32, 25, 0.2);
+}
+
+.reply { margin-top: 64px; }
+.signoff { margin-top: 34px; font-family: var(--hand); font-size: 40px; line-height: 1.1; color: var(--red); }
+
+@media (prefers-reduced-motion: reduce) {
+  .js-armed .reveal { opacity: 1; transform: none; }
+  .calendar__heart { stroke-dashoffset: 0; }
+}

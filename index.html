@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#e4e1dc" />
+    <title>Eleanor &amp; Samuel / We're getting married</title>
+    <meta name="description" content="Eleanor and Samuel are getting married on Saturday 4 September 2027 at Fernhill House, Kent. Placeholder invitation." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body>
+    <main class="card" id="main">
+      <p class="opening">We're getting married…</p>
+      <h1 class="names">Eleanor <span>&amp;</span> Samuel</h1>
+
+      <!-- Two snapshots from before, with a line of red handwriting behind. -->
+      <div class="album">
+        <p class="scrawl scrawl--one" aria-hidden="true"></p>
+        <figure class="polaroid polaroid--a reveal">
+          <img src="./assets/bicycle.webp" alt="A bicycle against a garden wall, lilies in its basket" width="1000" height="878" />
+          <figcaption>where it began</figcaption>
+        </figure>
+        <figure class="polaroid polaroid--b reveal">
+          <img src="./assets/letters.webp" alt="A stack of old love letters tied with string" width="1000" height="1000" />
+          <figcaption>every letter since</figcaption>
+        </figure>
+      </div>
+
+      <section class="calendar reveal" aria-label="Saturday 4 September 2027">
+        <div class="calendar__head"><span>September</span><span>2027</span></div>
+        <div class="calendar__days">
+          <div><small>Friday</small><strong>3</strong></div>
+          <div class="calendar__day"><small>Saturday</small><strong>4</strong>
+            <svg class="calendar__heart" viewBox="0 0 120 110" aria-hidden="true"><path d="M60 102C36 84 9 64 8 38 7 18 22 7 38 8c11 1 19 9 22 19 3-11 12-20 25-20 17 0 29 13 27 33-2 24-29 44-52 62" /><path d="M58 30c-2-6-4-10-7-14" /></svg>
+          </div>
+          <div><small>Sunday</small><strong>5</strong></div>
+        </div>
+      </section>
+
+      <section class="invite" aria-labelledby="invite-title">
+        <h2 class="type reveal" id="invite-title">You are invited</h2>
+        <!-- The envelope opens as it comes into view and the letter rises. -->
+        <div class="envelope reveal" id="envelope">
+          <div class="envelope__back"></div>
+          <div class="letter">
+            <p>to join our celebration and grace it with your presence, on the day of our wedding.</p>
+          </div>
+          <div class="envelope__front"></div>
+          <div class="envelope__flap"></div>
+          <img class="envelope__seal" src="./assets/seal.webp" alt="" width="360" height="462" />
+        </div>
+      </section>
+
+      <section class="location" aria-labelledby="location-title">
+        <h2 class="type reveal" id="location-title">Location</h2>
+        <p class="type-text reveal">Fernhill House<br />Fernhill Lane, Kent<br />Guests arrive at 3 pm</p>
+        <div class="album album--single">
+          <p class="scrawl scrawl--two" aria-hidden="true"></p>
+          <figure class="polaroid polaroid--c reveal">
+            <img src="./assets/manor.webp" alt="A white manor house with a columned portico" width="1000" height="1000" loading="lazy" />
+          </figure>
+        </div>
+        <a class="button reveal" href="https://www.google.com/maps" target="_blank" rel="noopener">Open the map</a>
+      </section>
+
+      <section class="countdown" aria-labelledby="count-title">
+        <h2 class="type reveal" id="count-title">Until the wedding</h2>
+        <p class="type-text reveal">only a little while now</p>
+        <div class="countdown__row reveal" role="timer" aria-live="off">
+          <div><strong data-count="days">000</strong><span>days</span></div>
+          <i aria-hidden="true">:</i>
+          <div><strong data-count="hours">00</strong><span>hours</span></div>
+          <i aria-hidden="true">:</i>
+          <div><strong data-count="minutes">00</strong><span>minutes</span></div>
+          <i aria-hidden="true">:</i>
+          <div class="countdown__soft"><strong data-count="seconds">00</strong><span>seconds</span></div>
+        </div>
+      </section>
+
+      <div class="album album--pair">
+        <p class="scrawl scrawl--three" aria-hidden="true"></p>
+        <figure class="polaroid polaroid--d reveal">
+          <img src="./assets/hands-sea.webp" alt="Two hands with wedding rings resting on a railing by the sea" width="1000" height="1241" loading="lazy" />
+        </figure>
+        <figure class="polaroid polaroid--e polaroid--note reveal">
+          <p>you &amp; me,<br />always</p>
+          <figcaption>E &amp; S</figcaption>
+        </figure>
+      </div>
+
+      <section class="dress" aria-labelledby="dress-title">
+        <h2 class="type reveal" id="dress-title">Dress code</h2>
+        <p class="type-text reveal">we would love it if you dressed in the colours of our day</p>
+        <ul class="swatches reveal">
+          <li><span style="--c: #a3141e"></span>Claret</li>
+          <li><span style="--c: #f7f5f1"></span>White</li>
+          <li><span style="--c: #1b1b1b"></span>Black</li>
+        </ul>
+      </section>
+
+      <section class="reply" aria-labelledby="reply-title">
+        <h2 class="type reveal" id="reply-title">Kindly reply</h2>
+        <p class="type-text reveal">by 1 August 2027, so we can save you a seat</p>
+        <a class="button reveal" href="mailto:hello@example.com?subject=Eleanor%20%26%20Samuel%20%E2%80%94%20RSVP">Reply to the invitation</a>
+        <p class="signoff reveal">with love,<br />Eleanor &amp; Samuel</p>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
