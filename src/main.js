@@ -6,7 +6,9 @@ import './styles.css';
 const $ = (s, r = document) => r.querySelector(s);
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-document.body.style.setProperty('--backdrop', 'url("./assets/hands-sea.webp")');
+// A full URL: a relative one inside a custom property resolves against the
+// stylesheet that uses it (dist/assets/), not the page.
+document.body.style.setProperty('--backdrop', `url("${new URL('./assets/hands-sea.webp', document.baseURI).href}")`);
 
 /* ── Red handwriting ──────────────────────────────────────────────────────
    Corinthians, written out the way someone fills the margin of a letter:
