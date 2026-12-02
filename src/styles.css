@@ -87,7 +87,9 @@ section { text-align: center; padding-inline: 26px; }
 .names span { font-size: 0.7em; }
 
 /* ── Polaroids and handwriting ──────────────────────────────────────────── */
-.album { position: relative; height: 540px; margin-top: 10px; }
+/* Polaroids scale with the card, so the second one is placed by the card's
+   width: it always lands just below the first one's caption. */
+.album { --cw: min(100vw, 430px); position: relative; height: calc(var(--cw) * 1.16 + 100px); margin-top: 10px; }
 .album--single { height: 360px; margin-top: 18px; }
 .album--pair { height: 450px; margin-top: 46px; }
 .scrawl {
@@ -128,7 +130,7 @@ section { text-align: center; padding-inline: 26px; }
 }
 /* Each snapshot lands on the table at its own angle. */
 .polaroid--a { left: 9%; top: 8px; --tilt: -8deg; }
-.polaroid--b { right: 7%; top: 262px; --tilt: 7deg; }
+.polaroid--b { right: 7%; top: calc(var(--cw) * 0.62 + 28px); --tilt: 7deg; }
 .polaroid--c { left: 50%; top: 10px; width: 70%; margin-left: -35%; --tilt: 4deg; }
 .polaroid--d { left: 7%; top: 0; --tilt: 6deg; }
 .polaroid--e { right: 8%; top: 190px; --tilt: -7deg; }
