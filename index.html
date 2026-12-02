@@ -7,9 +7,28 @@
     <title>Eleanor &amp; Samuel / We're getting married</title>
     <meta name="description" content="Eleanor and Samuel are getting married on Saturday 4 September 2027 at Fernhill House, Kent. Placeholder invitation." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>document.documentElement.classList.add('js');</script>
   </head>
   <body>
-    <main class="card" id="main">
+    <!-- The cover: a sealed envelope. Breaking the seal opens the flap and
+         the letter rises out with the names. -->
+    <div class="cover" id="cover">
+      <p class="cover__for">for you…</p>
+      <div class="sealed" id="sealed">
+        <div class="sealed__back"></div>
+        <div class="sealed__letter">
+          <p class="sealed__names">Eleanor &amp; Samuel</p>
+          <p class="sealed__date">04 · 09 · 2027</p>
+        </div>
+        <div class="sealed__front"></div>
+        <div class="sealed__flap"></div>
+        <button class="sealed__seal" id="open-invitation" type="button" aria-label="Break the seal to open the invitation">
+          <img src="./assets/seal.webp" alt="" width="360" height="462" />
+        </button>
+      </div>
+      <p class="cover__hint">Tap the seal to open</p>
+    </div>
+    <main class="card" id="main" tabindex="-1">
       <p class="opening">We're getting married…</p>
       <h1 class="names">Eleanor <span>&amp;</span> Samuel</h1>
 

@@ -20,14 +20,21 @@ document.querySelectorAll('.scrawl').forEach((el, i) => {
     .join('');
 });
 
-/* ── Reveal ───────────────────────────────────────────────────────────── */
-if (!reduceMotion && 'IntersectionObserver' in window) {
+/* ── Reveal ─────────────────────────────────────────────────────────────
+   Starts only once the cover has gone, so the heart and the envelope inside
+   the page are not drawn and opened unseen behind it. */
+function startReveal() {
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    document.documentElement.classList.add('no-anim');
+    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-in'));
+    return;
+  }
   document.documentElement.classList.add('js-armed');
   const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      e.target.classList.add('is-in');
-      io.unobserve(e.target);
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add('is-in');
+      io.unobserve(en.target);
     });
   }, { rootMargin: '0px 0px -10% 0px', threshold: 0.2 });
   document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
@@ -35,10 +42,58 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
     if (window.scrollY + window.innerHeight < document.documentElement.scrollHeight - 8) return;
     document.querySelectorAll('.reveal:not(.is-in)').forEach((el) => el.classList.add('is-in'));
   }, { passive: true });
-} else {
-  document.documentElement.classList.add('no-anim');
-  document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-in'));
 }
+
+/* ── Cover ────────────────────────────────────────────────────────────────
+   The seal pops, the flap swings open behind the letter, the letter rises
+   with the names, and the cover lifts away. */
+const cover = $('#cover');
+const sealButton = $('#open-invitation');
+document.body.classList.add('is-locked');
+
+function finish() {
+  cover.hidden = true;
+  document.body.classList.remove('is-locked');
+  $('#main').focus({ preventScroll: true });
+  startReveal();
+}
+
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function open() {
+  sealButton.disabled = true;
+  if (reduceMotion) {
+    await cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: 'forwards' }).finished;
+    finish();
+    return;
+  }
+  sealButton.style.animation = 'none';
+  cover.querySelectorAll('.cover__for, .cover__hint').forEach((el) => el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }));
+  await sealButton.animate([
+    { transform: 'translate(-50%, -58%) rotate(10deg) scale(1)', opacity: 1 },
+    { transform: 'translate(-50%, -58%) rotate(-8deg) scale(1.22)', opacity: 1, offset: 0.4 },
+    { transform: 'translate(-50%, 40%) rotate(-40deg) scale(0.7)', opacity: 0 },
+  ], { duration: 520, easing: 'cubic-bezier(0.4, 0, 0.6, 1)', fill: 'forwards' }).finished;
+  const flap = $('.sealed__flap');
+  await flap.animate([
+    { transform: 'rotateX(0deg)', zIndex: 3 },
+    { transform: 'rotateX(90deg)', zIndex: 3, offset: 0.5 },
+    { transform: 'rotateX(90deg)', zIndex: 0, offset: 0.51 },
+    { transform: 'rotateX(180deg)', zIndex: 0 },
+  ], { duration: 620, easing: 'cubic-bezier(0.45, 0, 0.3, 1)', fill: 'forwards' }).finished;
+  await $('.sealed__letter').animate(
+    [{ transform: 'translateY(0)' }, { transform: 'translateY(-62%)' }],
+    { duration: 900, easing: 'cubic-bezier(0.25, 0.8, 0.25, 1)', fill: 'forwards' },
+  ).finished;
+  await wait(500);
+  $('#sealed').animate(
+    [{ transform: 'rotate(-2deg) scale(1)' }, { transform: 'rotate(0deg) scale(1.08) translateY(-20px)' }],
+    { duration: 800, easing: 'ease-in', fill: 'forwards' },
+  );
+  await cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 800, easing: 'ease-in', fill: 'forwards' }).finished;
+  finish();
+}
+sealButton.addEventListener('click', open);
 
 /* ── Countdown ────────────────────────────────────────────────────────── */
 const target = new Date('2027-09-04T15:00:00+01:00').getTime();
